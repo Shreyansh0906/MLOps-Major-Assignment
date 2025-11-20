@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: face-classifier-deployment
+spec:
+  replicas: 3   # Requirement: Ensure 3 replicas are always running
+  selector:
+    matchLabels:
+      app: face-classifier
+  template:
+    metadata:
+      labels:
+        app: face-classifier
+    spec:
+      containers:
+      - name: face-classifier
+        image: shreyansh0906/mlops-face-classifier:latest
+        ports:
+        - containerPort: 5000
